@@ -1,3 +1,4 @@
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import joblib
@@ -18,19 +19,21 @@ st.set_page_config(
     layout="wide"
 )
 
+BASE_DIR = Path(__file__).parent
+
 # 2. 读取模型、风险阈值、特征列
 
 @st.cache_resource
 def load_model():
-    return joblib.load("best_lgbm_model.pkl")
+    return joblib.load(BASE_DIR / "best_lgbm_model.pkl")
 
 
 @st.cache_data
 def load_config():
-    with open("risk_thresholds.json", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "risk_thresholds.json", "r", encoding="utf-8") as f:
         thresholds = json.load(f)
 
-    with open("feature_columns.json", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "feature_columns.json", "r", encoding="utf-8") as f:
         feature_columns = json.load(f)
 
     return thresholds, feature_columns
